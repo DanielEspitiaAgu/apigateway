@@ -45,6 +45,12 @@ spring:
                 - Path=/casos/**
               filters:
                 - StripPrefix=1
+            - id: partidas-versus-progress-websocket
+              uri: lb:ws://PARTIDAS-SERVICE
+              predicates:
+                - Path=/partidas/matches/versus/*/progress/ws
+              filters:
+                - StripPrefix=1
             - id: partidas-service
               uri: lb://PARTIDAS-SERVICE
               predicates:
