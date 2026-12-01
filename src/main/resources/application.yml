@@ -36,7 +36,7 @@ spring:
             - id: usuarios-service
               uri: lb://USUARIOS-SERVICE
               predicates:
-                - Path=/usuarios/health,/usuarios/swagger-ui/**,/usuarios/swagger-ui.html,/usuarios/v3/api-docs/**,/usuarios/users/me/**
+                - Path=/usuarios/health,/usuarios/swagger-ui/**,/usuarios/swagger-ui.html,/usuarios/v3/api-docs/**,/usuarios/users/me/**,/usuarios/users/*/public-display-name
               filters:
                 - StripPrefix=1
             - id: casos-service
